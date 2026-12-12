@@ -15,25 +15,23 @@
   --pad: clamp(1rem, 3vw, 2.25rem);
 }
 
-/* ---------- Base ---------- */
+/*  Base */
 
 *,
 *::before,
 *::after { box-sizing: border-box; }
 
-html, body { height: 100%; }
-
 body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh; /* fills screen, grows/scrolls when needed */
   display: flex;
   flex-direction: column;
-  overflow: hidden; /* single-screen layout; see the mobile rule at the bottom */
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: clamp(0.95rem, 1.5vh + 0.4rem, 1.15rem);
+  font-size: clamp(1rem, 0.25vw + 0.93rem, 1.15rem);
   line-height: 1.55;
   background-color: var(--cream);
-  /* faint aged-paper texture, no image files needed */
   background-image:
     radial-gradient(ellipse at 20% 10%, rgba(168, 137, 63, 0.10), transparent 55%),
     radial-gradient(ellipse at 85% 90%, rgba(31, 58, 46, 0.08), transparent 55%),
@@ -49,22 +47,22 @@ h1, h2 {
 }
 
 p { margin: 0; }
-
 a { color: inherit; }
+img { max-width: 100px; }
 
 :focus-visible {
   outline: 3px solid var(--brass);
   outline-offset: 3px;
 }
 
-/* ---------- Header ---------- */
+/* Header */
 
 .site-header {
-  flex: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 2rem;
+  gap: 0.5rem 2rem;
   padding: 0.9rem var(--pad);
   background: var(--green);
   color: var(--cream);
@@ -72,7 +70,6 @@ a { color: inherit; }
 }
 
 .site-name {
-  font-family: var(--font-display);
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
   font-weight: 700;
   font-style: italic;
@@ -82,7 +79,8 @@ a { color: inherit; }
 
 .site-header ul {
   display: flex;
-  gap: clamp(0.9rem, 3vw, 2rem);
+  flex-wrap: wrap;
+  gap: 0.5rem clamp(0.9 rem, 3vw, 2rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -98,39 +96,36 @@ a { color: inherit; }
 .site-header nav a:hover { border-bottom-color: var(--brass); }
 .site-header nav a[aria-current="page"] { border-bottom-color: var(--cream); }
 
-/* ---------- Main grid ---------- */
+/*  Main grid */
 
 .home {
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
   display: grid;
-  grid-template-rows: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   gap: var(--pad);
   padding: var(--pad);
-  max-width: 78rem;
   width: 100%;
+  max-width: 78rem;
   margin-inline: auto;
 }
 
-/* ---------- Hero ---------- */
+/* Hero */
 
 .hero {
-  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.25rem, 4vw, 3rem);
-  align-items: stretch;
 }
 
 .hero-copy {
-  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(0.6rem, 2vh, 1.25rem);
+  gap: 1rem;
 }
 
-h1 { font-size: clamp(1.7rem, min(4.6vw, 7vh), 3.4rem); }
+h1 { font-size: clamp(1.7rem, 2.6vw + 1rem, 3.4rem); }
 
 .lead {
   max-width: 34rem;
@@ -138,11 +133,13 @@ h1 { font-size: clamp(1.7rem, min(4.6vw, 7vh), 3.4rem); }
   font-size: 1.1em;
 }
 
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 .btn {
-  display: inline-block;
-  padding: 0.6rem 1.3rem;
+  flex: 1 1 12rem;
+  max-width: 100%;
+  text-align: center;
+  padding: 0.7rem 1.3rem;
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
@@ -152,62 +149,57 @@ h1 { font-size: clamp(1.7rem, min(4.6vw, 7vh), 3.4rem); }
 
 .btn-solid { background: var(--green); color: var(--cream); }
 .btn-solid:hover { background: var(--green-soft); }
-
 .btn-outline { background: transparent; color: var(--green); }
 .btn-outline:hover { background: var(--green); color: var(--cream); }
 
-/* Framed plate for the hero image */
+/* Framed plate - photo fills box at any shape */
 .plate {
-  margin: 0;
-  min-height: 0;
-  padding: 0.6rem;
+  position: relative;
+  margin: 7px;
+  aspect-ratio: 3 / 2;
+  align-self: center;
+  min-width: 0;
   background: var(--cream-deep);
   border: 2px solid var(--green);
   box-shadow: 0 0 0 5px var(--cream), 0 0 0 7px var(--green);
-  margin: 7px;
-}
-
-.plate-img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  border: 1px solid var(--brass);
-  background:
-    linear-gradient(to top right, transparent calc(50% - 0.5px), var(--paper-line) 50%, transparent calc(50% + 0.5px)),
-    linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--paper-line) 50%, transparent calc(50% + 0.5px)),
-    var(--cream);
 }
 
 .plate img {
-  display: block;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0.6rem;
+  width: calc(100% - 1.2rem);
+  height: calc(100% - 1.2rem);
   object-fit: cover;
+  object-position: center 25%;
   border: 1px solid var(--brass);
 }
 
-/* ---------- Panels ---------- */
+@media (min-width: 50rem) {
+  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.09fr); }
+  .plate { aspect-ratio: auto; min-height: 22rem; }
+}
+
+/* Panels - side by side when there's room, stacked when not */
 
 .panels {
-  min-height: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: var(--pad);
 }
 
 .panel {
-  min-height: 0;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  padding: clamp(0.9rem, 2.2vh, 1.5rem) clamp(1rem, 2.4vw, 1.75rem);
+  min-width: 0;
+  padding: clamp(1rem, 2.4vw, 1.75rem);
   background: var(--cream-deep);
   border: 4px double var(--green);
+  overflow-wrap: break-word;
 }
 
 .panel h2 {
-  font-size: clamp(1.2rem, 2.6vh + 0.4rem, 1.7rem);
+  font-size: clamp(1.3rem, 1vw + 1rem, 1.7rem);
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--brass);
 }
@@ -216,39 +208,30 @@ h1 { font-size: clamp(1.7rem, min(4.6vw, 7vh), 3.4rem); }
 
 .panel-author {
   flex-direction: row;
+  flex-wrap: wrap; /* portrait moves above text in narrow box */
   align-items: center;
-  gap: clamp(0.9rem, 2.5vw, 1.75rem);
+  justify-content: center;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
 }
 
-.panel-text { min-width: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.panel-text { 
+  flex: 1 1 14rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
 
 .portrait {
   flex: none;
-  height: 100%;
-  max-height: 9.5rem;
+  width: 9.5rem;
+  max-width: 60%;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
   background: var(--cream);
   border: 3px double var(--green);
   box-shadow: 0 0 0 3px var(--cream-deep), 0 0 0 4px var(--brass);
-}
-
-/* ---------- Small screens: let the page scroll instead of clipping ---------- */
-
-@media (max-width: 52rem), (max-height: 34rem) {
-  html, body { height: auto; }
-  body { overflow: auto; min-height: 100%; }
-  .home { grid-template-rows: auto; }
-  .hero { grid-template-columns: 1fr; }
-  .plate { height: 14rem; }
-  .panels { grid-template-columns: 1fr; }
-  .portrait { height: 7rem; }
-}
-
-@media (max-width: 32rem) {
-  .actions .btn { flex: 1 1 100%; text-align: center; }
-  .site-header { flex-wrap: wrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
