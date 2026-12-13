@@ -18,7 +18,7 @@ select { background: var(--cream); margin-left: 0.4rem }
 /* Using real book covers - card height based off image shap */
 .cards { align-items: start; }
 .cover.has-image { display: block; aspect-ratio: auto; padding: 0; background: none; box-shadow: none; }
-.cover img { display: block; width: 100%; height: auto; }
+.cover img { display: block; width: 100%; max-width: 100%; height: auto; }
 
 /* Expandable genre menu */
 .genre-menu { flex: 1 1 16rem; }
