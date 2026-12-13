@@ -66,3 +66,51 @@ function render() {
         gsap.from(cards.children, { opacity: 0, y: 30, duration: 0.5, stagger: 0.07, ease: "power2.out" });
     }
 }
+
+const statusButtons = document.querySelectorAll("#status-filters button");
+const genreFilters = document.querySelector("#genre-filters");
+
+function press(buttons, value) {
+    buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.value === value));
+}
+
+statusButtons.forEach(button => button.addEventListener("click", () => {
+    state.status = button.dataset.value;
+    press(statusButtons,state.status);
+    render();
+}));
+
+sortSelect.addEventListener("change", () => {
+    state.sort = sortSelect.value;
+    render();
+});
+
+function addGenreButtons() {
+    ["All", ...new Set(books.map(b => b.genre).sort())].forEach(genre => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = button.dataset.value = genre;
+        button.addEventListener("click", () => {
+            state.genre = genre;
+            press(genreFilters.querySelectorAll("button"), genre);
+            render();
+        });
+        genreFilters.append(button);
+    });
+    press(genreFilters.querySelectorAll("button"), state.genre);
+}
+
+fetch("books.json")
+    .then(response => {
+        if (!response.ok) throw new Error (`HTTP ${response.status}`);
+        return response.json();
+    })
+    .then(data => {
+        books = data;
+        addGenreButtons();
+        render();
+    })
+    .catch(error => {
+        console.error(error);
+        message.textContent = "Couldn't load the books.";
+    });
