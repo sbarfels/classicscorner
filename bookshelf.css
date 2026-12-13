@@ -19,3 +19,8 @@ select { background: var(--cream); margin-left: 0.4rem }
 .cards { align-items: start; }
 .cover.has-image { display: block; aspect-ratio: auto; padding: 0; background: none; box-shadow: none; }
 .cover img { display: block; width: 100%; height: auto; }
+
+/* Expandable genre menu */
+.genre-menu { flex: 1 1 16rem; }
+.genre-menu summary { width: fit-content; color: var(--green); border: 3px double var(--green); padding: 0.4rem 1rem; cursor: pointer; }
+.genre-menu .filters { margin-top: 0.6rem; }

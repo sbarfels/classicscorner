@@ -32,7 +32,10 @@
         </div>
 
         <div class="toolbar">
-            <div class="filters" id="genre-filters" role="group" aria-label="Genre"></div>
+            <details class="genre-menu" id="genre-menu">
+                <summary>Genre: <span id="genre-current">All</span></summary>
+                <div class="filters" id="genre-filters" role="group" aria-label="Genre"></div>
+            </details>
             <label>Sort
                 <select id="sort">
                     <option value="title">Title</option>

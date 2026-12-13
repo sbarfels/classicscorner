@@ -14,7 +14,7 @@ function makeCard(book) {
         author: book.author,
         genre: book.genre,
         year: "First published: " + book.year,
-        rating: book.rating
+        rating: typeof book.rating === "number" && book.rating
             ? "★".repeat(book.rating) + "☆".repeat(5 - book.rating) + ` (${book.rating}/5)`
             : "Not rated yet",
         notes: book.notes
@@ -69,6 +69,8 @@ function render() {
 
 const statusButtons = document.querySelectorAll("#status-filters button");
 const genreFilters = document.querySelector("#genre-filters");
+const genreMenu = document.querySelector("#genre-menu");
+const genreCurrent = document.querySelector("#genre-current");
 
 function press(buttons, value) {
     buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.value === value));
@@ -76,7 +78,9 @@ function press(buttons, value) {
 
 statusButtons.forEach(button => button.addEventListener("click", () => {
     state.status = button.dataset.value;
-    press(statusButtons,state.status);
+    press(statusButtons, state.status);
+    state.genre = "All";
+    addGenreButtons();
     render();
 }));
 
@@ -86,6 +90,10 @@ sortSelect.addEventListener("change", () => {
 });
 
 function addGenreButtons() {
+    const inStatus = books.filter(b => b.status === state.status);
+    genreFilters.replaceChildren();
+    genreCurrent.textContent = state.genre;
+
     ["All", ...new Set(books.map(b => b.genre).sort())].forEach(genre => {
         const button = document.createElement("button");
         button.type = "button";
@@ -93,6 +101,8 @@ function addGenreButtons() {
         button.addEventListener("click", () => {
             state.genre = genre;
             press(genreFilters.querySelectorAll("button"), genre);
+            genreCurrent.textContent = genre;
+            genreMenu.open = false;
             render();
         });
         genreFilters.append(button);
