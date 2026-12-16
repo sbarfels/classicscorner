@@ -8,6 +8,27 @@ function el(tag, props = {}, ...children) {
     return node;
 }
 
+function inline(text) {
+    return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean).map(part =>
+        part.startsWith("**") ? el("strong", { textContent: part.slice(2, -2) })
+        : part.startsWith("*") ? el("em", { textContent: part.slice(1, -1) })
+        : part);
+}
+
+function plain(item) {
+    if (typeof item === "string") return item.replace(/\*/g, "");
+    return Object.values(item).flat().map(plain).join(" ");
+}
+
+function renderBody(item) {
+    if (typeof item === "string") return el("p", {}, ...inline(item));
+    if (item.h2) return el("h2", {}, ...inline(item.h2));
+    if (item.h3) return el("h3", {}, ...inline(item.h3));
+    const items = item.ul || item.ol;
+    if (items) return el(item.ul ? "ul" : "ol", {}, ...items.map(t => el("li", {}, ...inline(t))));
+    return null;
+}
+
 const list = document.querySelector("#post-list");
 if (list) {
     const search = document.querySelector("#search");
