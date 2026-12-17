@@ -1,75 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The Classics Corner - Bookshelf</title>
-    <meta name="description" content="Books read, being read, and waiting to be read.">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="bookshelf.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <meta
+      name="description"
+      content="Books read, being read, and waiting to be read."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="bookshelf.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
     <script src="bookshelf.js" defer></script>
-</head>
-<body>
+  </head>
+  <body>
     <header class="site-header">
-        <a class="site-name" href="index.html">The Classics Corner</a>
-        <nav aria-label="Main">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="blog.html">Blog</a></li>
-                <li><a href="bookshelf.html" aria-current="page">Bookshelf</a></li>
-            </ul>
-        </nav>
+      <a class="site-name" href="index.html">The Classics Corner</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="bookshelf.html" aria-current="page">Bookshelf</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main class="shelf">
-        <h1>Bookshelf</h1>
+      <h1>Bookshelf</h1>
 
-        <div class="filters status" id="status-filters" role="group" aria-label="Reading status">
-            <button type="button" data-value="read" aria-pressed="true">Read</button>
-            <button type="button" data-value="want" aria-pressed="false">Want to read</button>
-            <button type="button" data-value="reading" aria-pressed="false">Reading</button>
-        </div>
+      <div
+        class="filters status"
+        id="status-filters"
+        role="group"
+        aria-label="Reading status"
+      >
+        <button type="button" data-value="read" aria-pressed="true">
+          Read
+        </button>
+        <button type="button" data-value="want" aria-pressed="false">
+          Want to read
+        </button>
+        <button type="button" data-value="reading" aria-pressed="false">
+          Reading
+        </button>
+      </div>
 
-        <div class="toolbar">
-            <details class="genre-menu" id="genre-menu">
-                <summary>Genre: <span id="genre-current">All</span></summary>
-                <div class="filters" id="genre-filters" role="group" aria-label="Genre"></div>
-            </details>
-            <label>Sort
-                <select id="sort">
-                    <option value="title">Title</option>
-                    <option value="author">Author</option>
-                </select>
-            </label>
-        </div>
+      <div class="toolbar">
+        <details class="genre-menu" id="genre-menu">
+          <summary>Genre: <span id="genre-current">All</span></summary>
+          <div
+            class="filters"
+            id="genre-filters"
+            role="group"
+            aria-label="Genre"
+          ></div>
+        </details>
+        <label
+          >Sort
+          <select id="sort">
+            <option value="title">Title</option>
+            <option value="author">Author</option>
+          </select>
+        </label>
+      </div>
 
-        <p id="message" role="status">Loading books...</p>
-        <ul class="cards" id="cards"></ul>
+      <p id="message" role="status">Loading books...</p>
+      <ul class="cards" id="cards"></ul>
     </main>
 
     <template id="card-template">
-        <li>
-            <button type="button" class="card" aria-pressed="false">
-                <span class="card-inner">
-                    <span class="face front">
-                        <span class="cover"></span>
-                        <strong data-field="title"></strong>
-                        <span data-field="author"></span>
-                        <span data-field="genre"></span>
-                    </span>
-                    <span class="face back" aria-hidden="true">
-                        <strong data-field="title"></strong>
-                        <span data-field="rating"></span>
-                        <span data-field="author"></span>
-                        <span data-field="genre"></span>
-                        <span data-field="year"></span>
-                        <span data-field="notes"></span>
-                    </span>
-                </span>
-            </button>
-        </li>
+      <li>
+        <button type="button" class="card" aria-pressed="false">
+          <span class="card-inner">
+            <span class="face front">
+              <span class="cover"></span>
+              <strong data-field="title"></strong>
+              <span data-field="author"></span>
+              <span data-field="genre"></span>
+            </span>
+            <span class="face back" aria-hidden="true">
+              <strong data-field="title"></strong>
+              <span data-field="rating"></span>
+              <span data-field="author"></span>
+              <span data-field="genre"></span>
+              <span data-field="year"></span>
+              <span data-field="notes"></span>
+            </span>
+          </span>
+        </button>
+      </li>
     </template>
-</body>
+  </body>
 </html>
-

@@ -1,47 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The Classics Corner - Blog</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="blog.css">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="blog.css" />
     <script src="posts.js" defer></script>
     <script src="blog.js" defer></script>
-</head>
-<body>
+  </head>
+  <body>
     <header class="site-header">
-        <a class="site-name" href="index.html">The Classics Corner</a>
-        <nav aria-label="Main">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="blog.html" aria-current="page">Blog</a></li>
-                <li><a href="bookshelf.html">Bookshelf</a></li>
-            </ul>
-        </nav>
+      <a class="site-name" href="index.html">The Classics Corner</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html" aria-current="page">Blog</a></li>
+          <li><a href="bookshelf.html">Bookshelf</a></li>
+        </ul>
+      </nav>
     </header>
     <main class="blog">
-        <div class="blog-top">
-            <h1>Blog</h1>
-            <nav class="tabs" id="tabs" aria-label="Filter posts by category"></nav>
-        </div>
-        <div class="blog-layout">
-            <section aria-label="Posts">
-                <p id="empty" role="status"></p>
-                <ul class="post-list" id="post-list"></ul>
-            </section>
-            <aside>
-                <input type="search" id="search" placeholder="Search..." aria-label="Search posts">
-                <div class="box">
-                    <h2>About</h2>
-                    <p>Everything written here is purely my own opinion and thoughts. Literature and the humanities have no answer key, and that's what makes it so interesting: opinions and subjectiveness are essential in the discussion. Two readers can finish the same page with different takes, and both can teach us something.</p>
-                </div>
-                <div class="box">
-                    <h2>Categories</h2>
-                    <ul id="category-list"></ul>
-                </div>
-            </aside>
-        </div>
+      <div class="blog-top">
+        <h1>Blog</h1>
+        <nav class="tabs" id="tabs" aria-label="Filter posts by category"></nav>
+      </div>
+      <div class="blog-layout">
+        <section aria-label="Posts">
+          <p id="empty" role="status"></p>
+          <ul class="post-list" id="post-list"></ul>
+        </section>
+        <aside>
+          <input
+            type="search"
+            id="search"
+            placeholder="Search..."
+            aria-label="Search posts"
+          />
+          <div class="box">
+            <h2>About</h2>
+            <p>
+              Everything written here is purely my own opinion and thoughts.
+              Literature and the humanities have no answer key, and that's what
+              makes it so interesting: opinions and subjectiveness are essential
+              in the discussion. Two readers can finish the same page with
+              different takes, and both can teach us something.
+            </p>
+          </div>
+          <div class="box">
+            <h2>Categories</h2>
+            <ul id="category-list"></ul>
+          </div>
+        </aside>
+      </div>
     </main>
-</body>
+  </body>
 </html>
