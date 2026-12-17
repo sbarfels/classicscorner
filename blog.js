@@ -49,7 +49,7 @@ if (list) {
         const query = search.value.trim().toLowerCase();
         const shown = posts.filter(p =>
             (current === "All" || p.category === current) &&
-            [p.title, p.preview, ...p.body].join(" ").toLowerCase().includes(query));
+            [p.title, p.subtitle, p.preview, ...p.body].join(" ").toLowerCase().includes(query));
         list.replaceChildren(...shown.map(p => el("li", {},
             el("a", { className: "preview", href: "post.html?id=" + encodeURIComponent(p.id) },
                 el("img", { src: p.image, alt: ""}),

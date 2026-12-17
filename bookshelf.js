@@ -94,7 +94,7 @@ function addGenreButtons() {
     genreFilters.replaceChildren();
     genreCurrent.textContent = state.genre;
 
-    ["All", ...new Set(books.map(b => b.genre).sort())].forEach(genre => {
+    ["All", ...new Set(inStatus.map(b => b.genre).sort())].forEach(genre => {
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = button.dataset.value = genre;

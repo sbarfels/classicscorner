@@ -1,5 +1,5 @@
 .blog, .post { width: 100%; margin-inline: auto; padding: var(--pad); }
-.blog { max-width: 78 rem; display: grid; gap: var(--pad); }
+.blog { max-width: 78rem; display: grid; gap: var(--pad); }
 .blog-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 4px double var(--brass); padding-bottom: 1rem; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .tabs a { border: 3px double var(--green); padding: 0.4rem 1rem; text-decoration: none; }
