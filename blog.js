@@ -34,7 +34,7 @@ if (list) {
     const search = document.querySelector("#search");
     const tabs = document.querySelector("#tabs");
     const current = categories.includes(params.get("category")) ? params.get("category") : "All";
-    const linkFor = c => c === "All" ? "blog.html" : "blog.html?category=" + encodeURLComponent(c);
+    const linkFor = c => c === "All" ? "blog.html" : "blog.html?category=" + encodeURIComponent(c);
     const count = c => posts.filter(p => p.category === c).length;
 
     ["All", ...categories].forEach(c => {
@@ -64,15 +64,16 @@ if (list) {
     render();
 } else {
     const main = document.querySelector("#post");
-    const post = posts.find(p => p.id === params.id("id"));
+    const post = posts.find(p => p.id === params.get("id"));
     const back = el("a", { href: "blog.html", textContent: "Back to all posts" });
     if (post) {
         document.title = post.title + " - The Classics Corner";
         main.replaceChildren(back,
             el("span", { className: "tag", textContent: post.category }),
             el("h1", { textContent: post.title }),
+            el("p", { className: "subtitle", textContent: post.subtitle || "" }),
             el("img", { src: post.image, alt: ""}),
-            ...post.body.map(text => el("p", { textContent: text})));
+            ...post.body.map(renderBody));
     } else {
         main.replaceChildren(el("p", { textContent: "That post wasn't found." }), back);
     }
